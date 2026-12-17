@@ -1,0 +1,116 @@
+[project]
+name = "pyconvert"
+version = "0.1.0"
+description = "PyConveRT: convert radiotherapy treatment data between clinical DICOM/NIfTI and machine-learning-ready arrays, preserving geometry and semantics in both directions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Matthias Kronsteiner" },
+    { name = "Simon Glatzer" },
+    { name = "Joakim Jonsson" },
+    { name = "Josef A Lundman" },
+    { name = "Anders Garpebring" },
+    { name = "Tufve Nyholm" },
+    { name = "Dietmar Georg" },
+    { name = "Gregor Goldner" },
+    { name = "Joachim Widder" },
+    { name = "Gerd Heilemann" },
+    { name = "Attila Simkó" },
+]
+keywords = [
+    "radiotherapy",
+    "radiation therapy",
+    "DICOM",
+    "NIfTI",
+    "preprocessing",
+    "machine learning",
+    "medical imaging",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy",
+    "pydicom>=3.0",  # enforce_file_format (save_as) exists since pydicom 3.0
+    "scipy",  # resampling (scipy.ndimage.affine_transform)
+    "opencv-python",  # contour <-> mask conversion (rt_utils)
+    "nibabel>=5.3.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.4.2",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+    "pytest-cov>=5.0.0",
+]
+viewer = [
+    "PySide6>=6.8.2",
+    "pyqtgraph>=0.14.0",
+    "scikit-image",  # iso-contours (visualizer/geometry.py)
+]
+
+[project.urls]
+Homepage = "https://github.com/MUW-AIRO/pyconvert"
+"Bug Tracker" = "https://github.com/MUW-AIRO/pyconvert/issues"
+Documentation = "https://github.com/MUW-AIRO/pyconvert#readme"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.package-data]
+"pyconvert.configs" = ["*.json"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pyconvert*"]
+exclude = ["pyconvert.egg-info*"]
+
+[build-system]
+requires = ["setuptools>=68.2.2"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src/pyconvert"]
+mypy_path = "src"
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+# The PySide6 viewer GUI is not type-checked yet.
+[[tool.mypy.overrides]]
+ignore_errors = true
+module = [
+    "pyconvert.visualizer.app",
+    "pyconvert.visualizer.bev.bev_view",
+    "pyconvert.visualizer.data_adapters",
+    "pyconvert.visualizer.main_window",
+    "pyconvert.visualizer.mpr.tri_view",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/pyconvert"]
+relative_files = true
+
+[tool.coverage.report]
+show_missing = true

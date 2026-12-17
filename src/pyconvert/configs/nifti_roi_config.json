@@ -1,0 +1,51 @@
+{
+    "file_mapping": {
+        "CT": "ct.nii.gz",
+        "RTDOSE": "dose.nii.gz"
+    },
+    "roi_definitions":
+    [
+        {
+        "canonical_name": "PTV",
+        "file_names": ["mask_PTV.nii.gz"],
+        "interpreted_type": "PTV",
+        "color": [255, 0, 0]
+        },
+        {
+        "canonical_name": "CTV",
+        "file_names": ["mask_CTV.nii.gz"],
+        "interpreted_type": "CTV",
+        "color": [255, 160, 0]
+        },
+        {
+        "canonical_name": "Bladder",
+        "file_names": ["mask_Bladder.nii.gz"],
+        "interpreted_type": "ORGAN",
+        "color": [0, 192, 0]
+        },
+        {
+        "canonical_name": "Rectum",
+        "file_names": ["mask_Rectum.nii.gz"],
+        "interpreted_type": "ORGAN",
+        "color": [255, 128, 0]
+        },
+        {
+        "canonical_name": "Femur_Head_L",
+        "file_names": ["mask_Femur_Head_L.nii.gz"],
+        "interpreted_type": "ORGAN",
+        "color": [0, 0, 160]
+        },
+        {
+        "canonical_name": "Femur_Head_R",
+        "file_names": ["mask_Femur_Head_R.nii.gz"],
+        "interpreted_type": "ORGAN",
+        "color": [0, 128, 0]
+        },
+        {
+        "canonical_name": "Body",
+        "file_names": ["mask_Body.nii.gz"],
+        "interpreted_type": "EXTERNAL",
+        "color": [255, 192, 128]
+        }
+    ]
+}

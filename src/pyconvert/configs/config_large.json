@@ -1,0 +1,11 @@
+{
+        "INTERPOLATE_PLAN": false,
+        "NUM_POINTS": 180,
+        "SPACING_DEG": null,
+        "START_ANGLE": null,
+        "STOP_ANGLE": null,
+        "NEUTRALIZE_INACTIVE": false,
+        "OUTPUT_SIZE": [128,128,320],
+        "NUM_LEAVES" : 80,
+        "VOXEL_SIZE": [3.125, 3.125, 1.25]
+}

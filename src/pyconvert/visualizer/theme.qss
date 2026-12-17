@@ -1,0 +1,27 @@
+QMainWindow {
+    background-color: #1e1e1e;
+}
+QGroupBox {
+    border: 1px solid #555;
+    border-radius: 4px;
+    margin-top: 8px;
+    color: #eaeaea;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 8px;
+    padding: 0 3px 0 3px;
+}
+QLabel, QCheckBox {
+    color: #eaeaea;
+}
+QSlider::groove:horizontal {
+    height: 6px;
+    background: #444;
+}
+QSlider::handle:horizontal {
+    width: 12px;
+    background: #58a6ff;
+    margin: -4px 0;
+    border-radius: 4px;
+}

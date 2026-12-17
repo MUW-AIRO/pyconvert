@@ -1,0 +1,55 @@
+{
+  "roi_definitions": [
+    {
+      "canonical_name": "PTV",
+      "synonyms": ["PTV_Prostate", "PTV Prostate", "PTVp", "PTV_p"],
+      "color": [255, 0, 0]
+    },
+    {
+      "canonical_name": "CTV",
+      "synonyms": ["CTV_Prostate", "CTV Prostate", "CTVp", "CTV_p"],
+      "color": [255, 160, 0]
+    },
+    {
+      "canonical_name": "Bladder",
+      "synonyms": ["Urinary_Bladder", "Urinary Bladder", "UrinaryBladder"],
+      "color": [0, 192, 0]
+    },
+    {
+      "canonical_name": "Rectum",
+      "synonyms": [],
+      "color": [255, 128, 0]
+    },
+    {
+      "canonical_name": "Femur_Head_L",
+      "synonyms": [
+        "FemoralHead_L", "Femoral_Head_L", "Femoral Head L", "Femoral Head Left",
+        "Femoral_Head_Left", "FemurHead_L", "Femur Head L", "Femur_Head_Left"
+      ],
+      "color": [0, 0, 160]
+    },
+    {
+      "canonical_name": "Femur_Head_R",
+      "synonyms": [
+        "FemoralHead_R", "Femoral_Head_R", "Femoral Head R", "Femoral Head Right",
+        "Femoral_Head_Right", "FemurHead_R", "Femur Head R", "Femur_Head_Right"
+      ],
+      "color": [0, 128, 0]
+    },
+    {
+      "canonical_name": "Body",
+      "synonyms": ["Outline", "Patient", "Skin"],
+      "color": [255, 192, 128]
+    },
+    {
+      "canonical_name": "External",
+      "synonyms": [],
+      "color": [192, 192, 192]
+    },
+    {
+      "canonical_name": "Bowel",
+      "synonyms": ["Bowel_Bag", "Bowel Bag", "BowelBag", "Bag_Bowel"],
+      "color": [160, 82, 45]
+    }
+  ]
+}

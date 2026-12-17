@@ -1,0 +1,72 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Testing, coverage, and type-check caches
+.coverage
+.coverage.*
+.coverage*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# mkdocs documentation
+/site
+
+# PyPI configuration file
+.pypirc
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Ignore
+.vscode/
+.idea/
+
+# Ignore MacOS special files
+**/.DS_Store
+
+# Ignore local test data: only the committed phantom and its golden references are tracked
+tests/example_data/*
+!tests/example_data/README.md
+!tests/example_data/dicom/
+!tests/example_data/processed_small/
+!tests/example_data/processed_large/
+tests/logging
+# Validation harness outputs (never committed)
+validation_results/
+
+# Private scripts
+scripts/private/
