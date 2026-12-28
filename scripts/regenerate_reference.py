@@ -5,9 +5,10 @@ Rewrites the committed smoke-test references:
     tests/example_data/processed_small/<Patient>/<Case>/
     tests/example_data/processed_large/<Patient>/<Case>/
 
-The forward preprocessing pipeline is re-run on every Patient/Case folder under
-``tests/example_data/dicom`` (currently ``MrAlderson/Case1`` and
-``MrAlderson/Case2``) for both the small and large grid configs. The produced
+The forward preprocessing pipeline is re-run on the golden Patient/Case folders under
+``tests/example_data/dicom`` (``MrAlderson/Case1`` and ``MrAlderson/Case2``; the anatomical
+``MrAlderson_*`` showcase variants are verified dynamically by tests without committing extra
+golden NIfTIs) for both the small and large grid configs. The produced
 NIfTI and plan JSON files are copied into the matching ``<Patient>/<Case>``
 reference directory with the per-instance UID suffix stripped from each filename
 (``CT_<uid>.nii.gz`` -> ``CT.nii.gz``, ``Dose_<key>_<uid>.nii.gz`` ->
@@ -64,6 +65,9 @@ CONFIG_SMALL = PROJECT / "src/pyconvert/configs/config_small.json"
 CONFIG_LARGE = PROJECT / "src/pyconvert/configs/config_large.json"
 ROI_CONFIG = PROJECT / "src/pyconvert/configs/dcm_roi_config.json"
 MODALITIES = ["CT", "RTDOSE", "RTSTRUCT", "RTPLAN"]
+# Only the baseline MrAlderson cases carry committed NIfTI golden references; the
+# anatomical MrAlderson_* variants are verified dynamically by tests.
+GOLDEN_PATIENTS = frozenset({"MrAlderson"})
 
 
 def normalize_output_name(name: str) -> str:
@@ -122,9 +126,13 @@ def regenerate(config_path: Path, ref_root: Path, label: str) -> list[Path]:
     written: list[Path] = []
     try:
         preproc = Preprocessor(input_folder=DICOM_PATH, source_format="dicom")
-        case_folders = preproc.get_case_folders()
+        case_folders = [
+            folder
+            for folder in preproc.get_case_folders()
+            if folder.relative_to(DICOM_PATH).parts[0] in GOLDEN_PATIENTS
+        ]
         if not case_folders:
-            raise RuntimeError(f"[{label}] No Patient/Case folder found under {DICOM_PATH}.")
+            raise RuntimeError(f"[{label}] No golden Patient/Case folder found under {DICOM_PATH}.")
 
         for case_folder in case_folders:
             case_name = case_folder.relative_to(DICOM_PATH).as_posix()
