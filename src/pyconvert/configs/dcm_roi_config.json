@@ -50,6 +50,21 @@
       "canonical_name": "Bowel",
       "synonyms": ["Bowel_Bag", "Bowel Bag", "BowelBag", "Bag_Bowel"],
       "color": [160, 82, 45]
+    },
+    {
+      "canonical_name": "PTV_Pelvis",
+      "synonyms": ["PTV_Nodes", "PTV_Pelvis_Nodes", "PTVn"],
+      "color": [255, 0, 255]
+    },
+    {
+      "canonical_name": "Implant_L",
+      "synonyms": ["Hip_Implant_L", "Prosthesis_L", "Implant"],
+      "color": [0, 255, 255]
+    },
+    {
+      "canonical_name": "Rectum_W",
+      "synonyms": ["Rectum_Water"],
+      "color": [128, 200, 255]
     }
   ]
 }

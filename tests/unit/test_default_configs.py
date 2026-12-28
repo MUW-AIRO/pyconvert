@@ -44,6 +44,12 @@ def test_all_default_configs_are_shipped():
         ("BODY", "Body"),
         ("External", "External"),
         ("Rectum", "Rectum"),
+        ("Rectum_W", "Rectum_W"),
+        ("Rectum_Water", "Rectum_W"),
+        ("PTV_Pelvis", "PTV_Pelvis"),
+        ("PTV_Nodes", "PTV_Pelvis"),
+        ("Implant_L", "Implant_L"),
+        ("Hip_Implant_L", "Implant_L"),
         ("Rektum", None),  # no language- or institution-specific names in the default map
         ("PTV_Prostata_gol_6000", None),
     ],
