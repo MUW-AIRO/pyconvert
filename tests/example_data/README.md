@@ -13,13 +13,13 @@ DICOM series.
 
 | Directory | Plan & Dose | Anatomy / Features Showcased |
 |---|---|---|
-| `dicom/MrAlderson/Case1/` | 1-arc CW VMAT (`test_vmat`), 60 Gy | Baseline pelvic phantom (`Body`, `PTV`, `Bladder`, `Rectum`, `FemoralHead_L/R`) |
+| `dicom/MrAlderson/Case1/` | 1-arc CW VMAT (`test_vmat`), 60 Gy | Baseline pelvic phantom (`Body`, `PTV`, `Bladder`, `Rectum`, `Femur_Head_L/R`) |
 | `dicom/MrAlderson/Case2/` | 2-arc CW/CCW VMAT (`vmat_2arc`), 60 Gy, 2 distinct beam doses | Multi-case `Patient` workflow and multi-arc CW+CCW VMAT |
 | `dicom/MrAlderson_Bariatric/Case1/` | 1-arc CW VMAT (`vmat_bariatric`), 60 Gy | Expanded body habitus (`-95 HU` subcutaneous fat, intact CT couch) |
 | `dicom/MrAlderson_FullBladder/Case1/` | 1-arc CW VMAT (`vmat_fullbladder`), 60 Gy | Distended bladder (+135% vol), contracted rectum, posterior PTV shift |
-| `dicom/MrAlderson_HipImplant/Case1/` | 3-beam static IMRT (`imrt_hipimplant`), 60 Gy, 3 distinct beam doses | Static IMRT with non-zero collimator angles (`0°/40°/20°`) + `+3000 HU` left hip prosthesis (`Implant_L`, `AVOIDANCE`, `MaterialID="Titanium"`, `REL_MASS_DENSITY=4.5`) |
-| `dicom/MrAlderson_PelvicNodes/Case1/` | 3-arc CW/CCW/CW VMAT (`vmat_3arc_pelvic`), 60 / 46 Gy SIB, 3 distinct beam doses | Dual-target SIB (`PTV` + `PTV_Pelvis`) and 3-arc VMAT |
-| `dicom/MrAlderson_RectalGas/Case1/` | 1-arc CW VMAT (`vmat_rectalgas`), 60 Gy | Dilated mid-rectum with `-1000 HU` air cavity, anterior PTV shift, plus identical water-overridden copy `Rectum_W` (`MaterialID="Water"`, `REL_MASS_DENSITY=1.0`) |
+| `dicom/MrAlderson_HipImplant/Case1/` | 3-beam static IMRT (`imrt_hipimplant`), 60 Gy, 3 distinct beam doses | Static IMRT with non-zero collimator angles (`0°/40°/20°`) + `+3000 HU` left hip prosthesis (`zMetal_Implant`, `AVOIDANCE`, `MaterialID="Titanium"`, `REL_MASS_DENSITY=4.54`) |
+| `dicom/MrAlderson_PelvicNodes/Case1/` | 3-arc CW/CCW/CW VMAT (`vmat_3arc_pelvic`), 60 / 46 Gy SIB, 3 distinct beam doses | Dual-target SIB (`PTV` + `PTVn`) and 3-arc VMAT |
+| `dicom/MrAlderson_RectalGas/Case1/` | 1-arc CW VMAT (`vmat_rectalgas`), 60 Gy | Dilated mid-rectum with `-1000 HU` air cavity, anterior PTV shift, plus identical water-overridden copy `zRectum_W` (`MaterialID="Water"`, `REL_MASS_DENSITY=1.0`) |
 
 ### Committed Golden References (`processed_small/`, `processed_large/`)
 

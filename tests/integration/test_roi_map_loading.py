@@ -1,7 +1,7 @@
 """Loading an RTSTRUCT through an ROI map: exact names only, conflicts raise, omissions are logged.
 
 Runs on the committed MrAlderson phantom, whose RTSTRUCT holds the ROIs Body, PTV, Bladder,
-Rectum, FemoralHead_L and FemoralHead_R. The lookup itself is unit-tested in
+Rectum, Femur_Head_L and Femur_Head_R. The lookup itself is unit-tested in
 ``tests/unit/test_roi_harmonizer.py``; this file checks what the structure-set loader does with
 its result.
 """
@@ -47,15 +47,15 @@ def test_only_rois_in_the_map_are_loaded_and_the_rest_is_reported(dicom_filepath
     assert names == {"PTV": "Target", "Bladder": "Bladder"}
     report = next(r.getMessage() for r in caplog.records if "not in the ROI map" in r.getMessage())
     assert report.startswith("4 of 6 ROIs")
-    for left_out in ("Body", "Rectum", "FemoralHead_L", "FemoralHead_R"):
+    for left_out in ("Body", "Rectum", "Femur_Head_L", "Femur_Head_R"):
         assert left_out in report
 
 
 def test_two_rois_for_one_canonical_name_stop_the_load(dicom_filepath, tmp_path):
     roi_map = _roi_map(
         tmp_path,
-        [{"canonical_name": "FemoralHead", "synonyms": ["FemoralHead_L", "FemoralHead_R"]}],
+        [{"canonical_name": "Femur_Head", "synonyms": ["Femur_Head_L", "Femur_Head_R"]}],
     )
 
-    with pytest.raises(ROIConflictError, match="FemoralHead_L.*FemoralHead_R.*both map to"):
+    with pytest.raises(ROIConflictError, match="Femur_Head_L.*Femur_Head_R.*both map to"):
         _loaded_roi_names(dicom_filepath, roi_map)

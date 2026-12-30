@@ -6,9 +6,9 @@ Verifies the 7 committed DICOM cases under ``tests/example_data/dicom/``:
 * ``MrAlderson/Case2`` — 2-arc CW/CCW VMAT with distinct per-beam doses
 * ``MrAlderson_Bariatric/Case1`` — expanded body habitus with intact CT couch
 * ``MrAlderson_FullBladder/Case1`` — distended bladder, contracted rectum, shifted PTV
-* ``MrAlderson_HipImplant/Case1`` — 3-beam static IMRT + Titanium override on ``Implant_L``
-* ``MrAlderson_PelvicNodes/Case1`` — 3-arc CW/CCW/CW VMAT SIB (``PTV`` + ``PTV_Pelvis``)
-* ``MrAlderson_RectalGas/Case1`` — dilated gas-filled rectum + water-overridden ``Rectum_W`` copy
+* ``MrAlderson_HipImplant/Case1`` — 3-beam static IMRT + Titanium override on ``zMetal_Implant``
+* ``MrAlderson_PelvicNodes/Case1`` — 3-arc CW/CCW/CW VMAT SIB (``PTV`` + ``PTVn``)
+* ``MrAlderson_RectalGas/Case1`` — dilated gas-filled rectum + water-overridden ``zRectum_W`` copy
 """
 
 from __future__ import annotations
@@ -59,9 +59,11 @@ def test_phantom_case_uid_consistency_and_zero_dropped_rois(rel_case: str):
     )
 
     assert case_cfg.uid_graph.validate() == []
-    raw_count = len(case_raw.get_handler(Modality.RTSTRUCT).structures)
-    cfg_count = len(case_cfg.get_handler(Modality.RTSTRUCT).structures)
-    assert cfg_count == raw_count
+    raw_names = {s.name for s in case_raw.get_handler(Modality.RTSTRUCT).structures.values()}
+    cfg_names = {s.name for s in case_cfg.get_handler(Modality.RTSTRUCT).structures.values()}
+    # All committed DICOM RTSTRUCTs already conform to TG-263 / ProstArc Table S5 names.
+    assert raw_names == cfg_names
+    assert {"Body", "PTV", "Bladder", "Rectum", "Femur_Head_L", "Femur_Head_R"}.issubset(raw_names)
 
     # Anonymisation gate: no institution or physician metadata on representative files.
     for mod_prefix in ("CT", "RS", "RP", "RD"):
@@ -95,7 +97,7 @@ def test_case2_two_arc_vmat_with_distinct_beam_doses():
 
 
 def test_pelvic_nodes_three_arc_sib_plan():
-    """MrAlderson_PelvicNodes/Case1 showcases a 3-arc VMAT SIB plan (PTV + PTV_Pelvis)."""
+    """MrAlderson_PelvicNodes/Case1 showcases a 3-arc VMAT SIB plan (PTV + PTVn)."""
     case = Case.from_dicom(
         DICOM_ROOT / "MrAlderson_PelvicNodes" / "Case1",
         modalities=["CT", "RTSTRUCT", "RTPLAN", "RTDOSE"],
@@ -105,7 +107,7 @@ def test_pelvic_nodes_three_arc_sib_plan():
 
     ss = case.get_handler(Modality.RTSTRUCT)
     roi_names = {s.name for s in ss.structures.values()}
-    assert {"PTV", "PTV_Pelvis"}.issubset(roi_names)
+    assert {"PTV", "PTVn"}.issubset(roi_names)
 
     plan_info = case.get_handler(Modality.RTPLAN).processed_plan_info
     beams = plan_info["BeamSequence"]
@@ -130,15 +132,15 @@ def test_hip_implant_static_imrt_and_titanium_material_roundtrip(tmp_path):
     assert all(b["BeamType"] == "STATIC" and b["PlanType"] == "IMRT" for b in beams)
     assert sorted(case.get_handler(Modality.RTDOSE).grid_data_dict.keys()) == [0, 1, 2, 3]
 
-    # NIfTI header-only round-trip preserves Titanium material & density
+    # NIfTI header-only round-trip preserves Titanium material & density (4.54)
     nifti_dir = tmp_path / "hip_nifti"
     case.save_all_nifti(nifti_dir)
     case_nifti = Case.from_nifti(nifti_dir)
     nifti_structs = case_nifti.get_handler(Modality.RTSTRUCT).structures.values()
-    imp_nifti = [s for s in nifti_structs if s.name == "Implant_L"][0]
+    imp_nifti = [s for s in nifti_structs if s.name == "zMetal_Implant"][0]
     assert imp_nifti.material == "Titanium"
     assert imp_nifti.physical_properties is not None
-    assert float(imp_nifti.physical_properties["REL_MASS_DENSITY"]) == pytest.approx(4.5)
+    assert float(imp_nifti.physical_properties["REL_MASS_DENSITY"]) == pytest.approx(4.54)
 
     # Reverse DICOM round-trip preserves Titanium material & density
     dcm_dir = tmp_path / "hip_dcm"
@@ -150,13 +152,13 @@ def test_hip_implant_static_imrt_and_titanium_material_roundtrip(tmp_path):
     )
     assert case_rt.uid_graph.validate() == []
     rt_structs = case_rt.get_handler(Modality.RTSTRUCT).structures.values()
-    imp_rt = [s for s in rt_structs if s.name == "Implant_L"][0]
+    imp_rt = [s for s in rt_structs if s.name == "zMetal_Implant"][0]
     assert imp_rt.material == "Titanium"
-    assert float(imp_rt.physical_properties["REL_MASS_DENSITY"]) == pytest.approx(4.5)
+    assert float(imp_rt.physical_properties["REL_MASS_DENSITY"]) == pytest.approx(4.54)
 
 
 def test_rectal_gas_water_override_pair_roundtrip(tmp_path):
-    """MrAlderson_RectalGas/Case1 has identical Rectum and water-overridden Rectum_W ROIs."""
+    """MrAlderson_RectalGas/Case1 has identical Rectum and water-overridden zRectum_W ROIs."""
     case = Case.from_dicom(
         DICOM_ROOT / "MrAlderson_RectalGas" / "Case1",
         modalities=["CT", "RTSTRUCT", "RTPLAN", "RTDOSE"],
@@ -166,17 +168,17 @@ def test_rectal_gas_water_override_pair_roundtrip(tmp_path):
 
     ss = case.get_handler(Modality.RTSTRUCT)
     by_name = {s.name: s for s in ss.structures.values()}
-    assert "Rectum" in by_name and "Rectum_W" in by_name
-    assert np.array_equal(by_name["Rectum"].grid_data.data, by_name["Rectum_W"].grid_data.data)
+    assert "Rectum" in by_name and "zRectum_W" in by_name
+    assert np.array_equal(by_name["Rectum"].grid_data.data, by_name["zRectum_W"].grid_data.data)
     assert by_name["Rectum"].material is None
-    assert by_name["Rectum_W"].material == "Water"
-    assert float(by_name["Rectum_W"].physical_properties["REL_MASS_DENSITY"]) == pytest.approx(1.0)
+    assert by_name["zRectum_W"].material == "Water"
+    assert float(by_name["zRectum_W"].physical_properties["REL_MASS_DENSITY"]) == pytest.approx(1.0)
 
     # NIfTI header-only round-trip preserves the Water override
     nifti_dir = tmp_path / "gas_nifti"
     case.save_all_nifti(nifti_dir)
     case_nifti = Case.from_nifti(nifti_dir)
     nifti_structs = case_nifti.get_handler(Modality.RTSTRUCT).structures.values()
-    rect_w_nifti = [s for s in nifti_structs if s.name == "Rectum_W"][0]
+    rect_w_nifti = [s for s in nifti_structs if s.name == "zRectum_W"][0]
     assert rect_w_nifti.material == "Water"
     assert float(rect_w_nifti.physical_properties["REL_MASS_DENSITY"]) == pytest.approx(1.0)

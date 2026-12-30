@@ -52,18 +52,18 @@
       "color": [160, 82, 45]
     },
     {
-      "canonical_name": "PTV_Pelvis",
-      "synonyms": ["PTV_Nodes", "PTV_Pelvis_Nodes", "PTVn"],
+      "canonical_name": "PTVn",
+      "synonyms": ["PTV_Pelvis", "PTV_Nodes", "PTV_Pelvis_Nodes"],
       "color": [255, 0, 255]
     },
     {
-      "canonical_name": "Implant_L",
-      "synonyms": ["Hip_Implant_L", "Prosthesis_L", "Implant"],
+      "canonical_name": "zMetal_Implant",
+      "synonyms": ["Implant_L", "Hip_Implant_L", "Prosthesis_L", "Implant"],
       "color": [0, 255, 255]
     },
     {
-      "canonical_name": "Rectum_W",
-      "synonyms": ["Rectum_Water"],
+      "canonical_name": "zRectum_W",
+      "synonyms": ["Rectum_W", "Rectum_Water"],
       "color": [128, 200, 255]
     }
   ]

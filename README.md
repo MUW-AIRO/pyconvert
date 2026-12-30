@@ -307,9 +307,9 @@ Two example configs are provided:
 Structure name harmonisation is driven by a JSON file that lists, per canonical name, the
 institution-specific names mapped onto it (`roi_definitions`: `canonical_name`, `synonyms`,
 `color`). The default `dcm_roi_config.json` maps common English spellings onto
-[TG-263](https://www.aapm.org/pubs/reports/detail.asp?docid=263) names (`PTV`, `PTV_Pelvis`,
-`CTV`, `Bladder`, `Rectum`, `Rectum_W`, `Femur_Head_L`, `Femur_Head_R`, `Body`, `External`,
-`Bowel`, `Implant_L`); add your institution's
+[TG-263](https://www.aapm.org/pubs/reports/detail.asp?docid=263) names (`PTV`, `PTVn`,
+`CTV`, `Bladder`, `Rectum`, `zRectum_W`, `Femur_Head_L`, `Femur_Head_R`, `Body`, `External`,
+`Bowel`, `zMetal_Implant`); add your institution's
 names as synonyms in a copy of it. Matching is an exact lookup; a structure not in the map is left out, and two structures
 mapping to the same canonical name raise an error. Without a ROI config every structure is kept
 under its original name. See `src/pyconvert/configs/dcm_roi_config.json` (DICOM) and
