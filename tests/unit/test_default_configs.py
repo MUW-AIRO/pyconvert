@@ -34,7 +34,7 @@ def test_all_default_configs_are_shipped():
 @pytest.mark.parametrize(
     ("raw_name", "canonical"),
     [
-        ("FemoralHead_L", "Femur_Head_L"),  # the phantom's name
+        ("FemoralHead_L", "Femur_Head_L"),
         ("Femoral Head Right", "Femur_Head_R"),
         ("femur_head_l", "Femur_Head_L"),
         ("Urinary Bladder", "Bladder"),
@@ -44,6 +44,14 @@ def test_all_default_configs_are_shipped():
         ("BODY", "Body"),
         ("External", "External"),
         ("Rectum", "Rectum"),
+        ("zRectum_W", "zRectum_W"),
+        ("Rectum_Water", "zRectum_W"),
+        ("PTVn", "PTVn"),
+        ("PTV_Pelvis", "PTVn"),
+        ("PTV_Nodes", "PTVn"),
+        ("zMetal_Implant", "zMetal_Implant"),
+        ("Implant_L", "zMetal_Implant"),
+        ("Hip_Implant_L", "zMetal_Implant"),
         ("Rektum", None),  # no language- or institution-specific names in the default map
         ("PTV_Prostata_gol_6000", None),
     ],

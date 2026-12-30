@@ -80,10 +80,11 @@ DICOM files / NIfTI files
 
 ## Quick Start
 
-The examples run from the root of a repository checkout on the bundled MrAlderson phantom
-(`tests/example_data/dicom/MrAlderson`, two cases). With an installed package, pass your own data
-and config paths (the default configs ship in `pyconvert/configs/`; `pyconvert.configs.CONFIG_DIR`
-is their folder).
+The examples run from the root of a repository checkout on the bundled MrAlderson phantom suite
+(`tests/example_data/dicom/`, baseline `MrAlderson/Case1` & `Case2` plus five anatomical/plan
+variants; see [tests/example_data/README.md](tests/example_data/README.md)). With an installed
+package, pass your own data and config paths (the default configs ship in `pyconvert/configs/`;
+`pyconvert.configs.CONFIG_DIR` is their folder).
 
 ### High-level: preprocessing a single DICOM case
 
@@ -306,8 +307,9 @@ Two example configs are provided:
 Structure name harmonisation is driven by a JSON file that lists, per canonical name, the
 institution-specific names mapped onto it (`roi_definitions`: `canonical_name`, `synonyms`,
 `color`). The default `dcm_roi_config.json` maps common English spellings onto
-[TG-263](https://www.aapm.org/pubs/reports/detail.asp?docid=263) names (`PTV`, `CTV`, `Bladder`,
-`Rectum`, `Femur_Head_L`, `Femur_Head_R`, `Body`, `External`, `Bowel`); add your institution's
+[TG-263](https://www.aapm.org/pubs/reports/detail.asp?docid=263) names (`PTV`, `PTVn`,
+`CTV`, `Bladder`, `Rectum`, `zRectum_W`, `Femur_Head_L`, `Femur_Head_R`, `Body`, `External`,
+`Bowel`, `zMetal_Implant`); add your institution's
 names as synonyms in a copy of it. Matching is an exact lookup; a structure not in the map is left out, and two structures
 mapping to the same canonical name raise an error. Without a ROI config every structure is kept
 under its original name. See `src/pyconvert/configs/dcm_roi_config.json` (DICOM) and
@@ -367,8 +369,9 @@ See [TESTING.md](TESTING.md) for the full test guide.
 
 ## Dataset
 
-PyConveRT ships with a small committed phantom (`tests/example_data/dicom/MrAlderson`)
-so every example runs offline.
+PyConveRT ships with the committed MrAlderson phantom suite (`tests/example_data/dicom/`,
+baseline `MrAlderson` plus five anatomical and plan variants; see
+[tests/example_data/README.md](tests/example_data/README.md)) so every example runs offline.
 
 A single phantom case is published on Zenodo for citation and quick
 experimentation, together with the data-transfer agreement (DTA) form for the full dataset.
